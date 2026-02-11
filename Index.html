@@ -1,1 +1,1186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Plan – Combine Your Vehicles & Save</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --blue-900: #0c1a3a;
+    --blue-800: #122450;
+    --blue-700: #1a3268;
+    --blue-600: #234a8a;
+    --blue-500: #2e6bc4;
+    --blue-400: #4a90e2;
+    --blue-300: #7ab3f0;
+    --blue-200: #b8d8fa;
+    --blue-100: #e8f2ff;
+    --accent: #00d4aa;
+    --accent-dark: #00b892;
+    --accent-light: #e0fff7;
+    --warm: #ff8c42;
+    --surface: #f7f9fc;
+    --surface-alt: #eef2f8;
+    --text: #1a2b4a;
+    --text-secondary: #5a6b8a;
+    --text-light: #8a96ad;
+    --white: #ffffff;
+    --border: #dce3ee;
+    --shadow-sm: 0 1px 3px rgba(12,26,58,0.06);
+    --shadow-md: 0 4px 16px rgba(12,26,58,0.08);
+    --shadow-lg: 0 8px 32px rgba(12,26,58,0.12);
+    --shadow-xl: 0 16px 48px rgba(12,26,58,0.16);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--surface);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    background: linear-gradient(165deg, var(--blue-900) 0%, var(--blue-700) 45%, var(--blue-500) 100%);
+    padding: 0 24px 80px;
+    overflow: hidden;
+    min-height: 520px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40%; right: -20%;
+    width: 800px; height: 800px;
+    background: radial-gradient(circle, rgba(0,212,170,0.12) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -10%; left: -10%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(74,144,226,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  /* Top bar */
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 0;
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .logo-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .logo-mark {
+    width: 40px; height: 40px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--blue-900);
+    font-size: 14px;
+    letter-spacing: -0.5px;
+  }
+
+  .logo-text {
+    color: var(--white);
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    opacity: 0.95;
+  }
+
+  .top-bar-link {
+    color: var(--blue-200);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .top-bar-link:hover { color: var(--white); }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 0 0;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,212,170,0.15);
+    border: 1px solid rgba(0,212,170,0.3);
+    color: var(--accent);
+    padding: 6px 16px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    width: fit-content;
+    margin-bottom: 24px;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .badge::before {
+    content: '✦';
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 18px;
+    max-width: 680px;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: var(--blue-200);
+    max-width: 540px;
+    line-height: 1.7;
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  /* Value props row */
+  .value-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 36px;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .value-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--blue-100);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .value-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  /* ── PRICING TEASER ── */
+  .pricing-section {
+    max-width: 1100px;
+    margin: -40px auto 0;
+    padding: 0 24px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .pricing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .pricing-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-xl);
+  }
+
+  .pricing-card.featured {
+    border-color: var(--accent);
+    border-width: 2px;
+  }
+
+  .pricing-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -12px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: var(--blue-900);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 4px 14px;
+    border-radius: 100px;
+  }
+
+  .pricing-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .pricing-card .vehicle-count {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .pricing-card .price {
+    font-family: 'Fraunces', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--blue-700);
+    line-height: 1;
+  }
+
+  .pricing-card .price span {
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  .pricing-card .savings {
+    display: inline-block;
+    margin-top: 10px;
+    background: var(--accent-light);
+    color: var(--accent-dark);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 100px;
+  }
+
+  /* ── MAIN FORM AREA ── */
+  .main-content {
+    max-width: 1100px;
+    margin: 48px auto 0;
+    padding: 0 24px 80px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  /* Steps indicator */
+  .steps-sidebar {
+    position: sticky;
+    top: 32px;
+  }
+
+  .sidebar-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+
+  .sidebar-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: var(--blue-800);
+  }
+
+  .step-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .step-item {
+    display: flex;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--surface-alt);
+    align-items: flex-start;
+  }
+
+  .step-item:last-child { border-bottom: none; }
+
+  .step-num {
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    background: var(--surface-alt);
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .step-item.active .step-num {
+    background: var(--blue-600);
+    color: var(--white);
+  }
+
+  .step-item.completed .step-num {
+    background: var(--accent);
+    color: var(--blue-900);
+  }
+
+  .step-text h4 {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+
+  .step-text p {
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.4;
+  }
+
+  /* Info box */
+  .info-box {
+    margin-top: 24px;
+    background: var(--blue-100);
+    border-radius: var(--radius-md);
+    padding: 18px 20px;
+    border-left: 3px solid var(--blue-400);
+  }
+
+  .info-box p {
+    font-size: 13px;
+    color: var(--blue-700);
+    line-height: 1.55;
+  }
+
+  .info-box strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: var(--blue-800);
+  }
+
+  /* Form container */
+  .form-area {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .form-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+  }
+
+  .form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .form-card-icon {
+    width: 42px; height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .form-card-icon.primary { background: var(--blue-100); }
+  .form-card-icon.secondary { background: #fff3e8; }
+  .form-card-icon.green { background: var(--accent-light); }
+
+  .form-card-header h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .form-card-header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  /* Form fields */
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .form-row.single {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .form-group label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .form-group label .optional {
+    font-weight: 400;
+    color: var(--text-light);
+  }
+
+  .form-group input,
+  .form-group select {
+    height: 44px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 0 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+  }
+
+  .form-group input::placeholder {
+    color: var(--text-light);
+  }
+
+  .form-group textarea {
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    resize: vertical;
+    min-height: 80px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .form-group textarea:focus {
+    border-color: var(--blue-400);
+    box-shadow: 0 0 0 3px rgba(74,144,226,0.12);
+  }
+
+  /* Vehicle cards */
+  .vehicle-entry {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1.5px solid var(--border);
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .vehicle-entry:hover {
+    border-color: var(--blue-300);
+  }
+
+  .vehicle-entry-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .vehicle-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--blue-600);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+
+  .remove-btn:hover {
+    background: #fee;
+    color: #d44;
+  }
+
+  .add-vehicle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    border: 2px dashed var(--border);
+    border-radius: var(--radius-md);
+    background: none;
+    color: var(--blue-500);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .add-vehicle-btn:hover {
+    border-color: var(--blue-400);
+    background: var(--blue-100);
+  }
+
+  /* Preferred plan selection */
+  .plan-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .plan-option {
+    border: 2px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .plan-option:hover {
+    border-color: var(--blue-300);
+  }
+
+  .plan-option.selected {
+    border-color: var(--blue-500);
+    background: var(--blue-100);
+  }
+
+  .plan-option input { display: none; }
+
+  .plan-option .plan-name {
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 2px;
+  }
+
+  .plan-option .plan-desc {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  /* Submit */
+  .submit-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .submit-btn {
+    width: 100%;
+    height: 52px;
+    background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+    color: var(--blue-900);
+    border: none;
+    border-radius: var(--radius-md);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s;
+    box-shadow: 0 4px 16px rgba(0,212,170,0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .submit-btn::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 24px rgba(0,212,170,0.4);
+  }
+
+  .submit-btn:hover::after {
+    left: 100%;
+  }
+
+  .submit-note {
+    font-size: 12px;
+    color: var(--text-light);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* Confirmation overlay */
+  .confirmation {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(12,26,58,0.6);
+    backdrop-filter: blur(8px);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .confirmation.show { display: flex; }
+
+  .confirmation-card {
+    background: var(--white);
+    border-radius: var(--radius-xl);
+    padding: 48px 40px;
+    max-width: 480px;
+    width: 100%;
+    text-align: center;
+    box-shadow: var(--shadow-xl);
+    animation: scaleIn 0.3s ease;
+  }
+
+  .confirmation-icon {
+    width: 64px; height: 64px;
+    background: var(--accent-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin: 0 auto 20px;
+  }
+
+  .confirmation-card h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--blue-800);
+  }
+
+  .confirmation-card p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .confirmation-card .ref-number {
+    display: inline-block;
+    background: var(--surface);
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--blue-700);
+    margin: 12px 0 24px;
+    font-family: 'DM Sans', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  .confirmation-close {
+    height: 44px;
+    padding: 0 28px;
+    background: var(--blue-700);
+    color: var(--white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+
+  .confirmation-close:hover { background: var(--blue-800); }
+
+  /* Footer */
+  .footer {
+    background: var(--blue-900);
+    color: var(--blue-200);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+  }
+
+  .footer a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.92); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .main-content {
+      grid-template-columns: 1fr;
+    }
+    .steps-sidebar {
+      position: static;
+      order: -1;
+    }
+    .pricing-cards {
+      grid-template-columns: 1fr;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+    .value-row {
+      flex-direction: column;
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .plan-options { grid-template-columns: 1fr; }
+    .form-card { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="top-bar">
+    <div class="logo-area">
+      <div class="logo-mark">CW</div>
+      <div class="logo-text">Your Car Wash</div>
+    </div>
+    <a href="#" class="top-bar-link">Already submitted a request? Check status →</a>
+  </div>
+  <div class="hero-content">
+    <div class="badge">New for Members</div>
+    <h1>One Family. <em>One Plan.</em><br>Unlimited Clean.</h1>
+    <p>Combine multiple vehicles under a single Family Plan and save up to 30% on your monthly membership. Submit your request below and our team will take care of the rest.</p>
+    <div class="value-row">
+      <div class="value-item">
+        <div class="value-icon">💳</div>
+        One simple payment
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🚗</div>
+        Up to 5 vehicles
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🏷️</div>
+        Save up to 30%
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING TEASER ── -->
+<section class="pricing-section">
+  <div class="pricing-cards">
+    <div class="pricing-card">
+      <h3>2 Vehicles</h3>
+      <div class="vehicle-count">Perfect for couples</div>
+      <div class="price">$54<span>/mo</span></div>
+      <div class="savings">Save $6/mo vs. separate plans</div>
+    </div>
+    <div class="pricing-card featured">
+      <h3>3 Vehicles</h3>
+      <div class="vehicle-count">Great for families</div>
+      <div class="price">$75<span>/mo</span></div>
+      <div class="savings">Save $15/mo vs. separate plans</div>
+    </div>
+    <div class="pricing-card">
+      <h3>4+ Vehicles</h3>
+      <div class="vehicle-count">For the whole household</div>
+      <div class="price">$94<span>/mo</span></div>
+      <div class="savings">Save $26+/mo vs. separate plans</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MAIN FORM ── -->
+<section class="main-content">
+
+  <!-- Form -->
+  <div class="form-area">
+
+    <!-- Step 1: Primary Account -->
+    <div class="form-card" id="step1">
+      <div class="form-card-header">
+        <div class="form-card-icon primary">👤</div>
+        <div>
+          <h2>Your Primary Account</h2>
+          <p>The account that will manage the Family Plan</p>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane" id="firstName">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith" id="lastName">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email on Account</label>
+          <input type="email" placeholder="jane@email.com" id="email">
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="(555) 123-4567" id="phone">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Primary Vehicle License Plate</label>
+          <input type="text" placeholder="ABC-1234" id="primaryPlate" style="text-transform:uppercase;">
+        </div>
+        <div class="form-group">
+          <label>Home Location</label>
+          <select id="homeLocation">
+            <option value="">Select your wash location</option>
+            <option>Northcoast - Main St</option>
+            <option>Northcoast - Highway 9</option>
+            <option>Northcoast - Lakewood</option>
+            <option>Northcoast - Downtown</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Additional Vehicles -->
+    <div class="form-card" id="step2">
+      <div class="form-card-header">
+        <div class="form-card-icon secondary">🚗</div>
+        <div>
+          <h2>Vehicles to Add</h2>
+          <p>These vehicles will be merged into your Family Plan</p>
+        </div>
+      </div>
+
+      <div id="vehicleList">
+        <div class="vehicle-entry" data-index="1">
+          <div class="vehicle-entry-header">
+            <span class="vehicle-label">Vehicle 2</span>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>License Plate</label>
+              <input type="text" placeholder="XYZ-5678" style="text-transform:uppercase;">
+            </div>
+            <div class="form-group">
+              <label>Vehicle <span class="optional">(optional)</span></label>
+              <input type="text" placeholder="e.g. 2022 Honda CR-V">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email on This Account <span class="optional">(if different)</span></label>
+              <input type="email" placeholder="partner@email.com">
+            </div>
+            <div class="form-group">
+              <label>Current Plan Member Name <span class="optional">(if different)</span></label>
+              <input type="text" placeholder="John Smith">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="add-vehicle-btn" onclick="addVehicle()">
+        <span style="font-size:18px;">+</span> Add Another Vehicle
+      </button>
+    </div>
+
+    <!-- Step 3: Preferences -->
+    <div class="form-card" id="step3">
+      <div class="form-card-header">
+        <div class="form-card-icon green">⚙️</div>
+        <div>
+          <h2>Plan Preferences</h2>
+          <p>Help us set up your ideal Family Plan</p>
+        </div>
+      </div>
+
+      <label style="font-size:13px;font-weight:600;margin-bottom:8px;display:block;">Preferred Wash Level for All Vehicles</label>
+      <div class="plan-options">
+        <label class="plan-option" onclick="selectPlan(this)">
+          <input type="radio" name="plan" value="basic">
+          <div class="plan-name">Clean</div>
+          <div class="plan-desc">Exterior wash</div>
+        </label>
+        <label class="plan-option selected" onclick="selectPlan(this)">
+          <input type="radio" name="plan" value="plus" checked>
+          <div class="plan-name">Clean+</div>
+          <div class="plan-desc">Wash + dry + protect</div>
+        </label>
+        <label class="plan-option" onclick="selectPlan(this)">
+          <input type="radio" name="plan" value="super">
+          <div class="plan-name">Super Clean</div>
+          <div class="plan-desc">Full detail package</div>
+        </label>
+        <label class="plan-option" onclick="selectPlan(this)">
+          <input type="radio" name="plan" value="keep">
+          <div class="plan-name">Keep Current</div>
+          <div class="plan-desc">Each vehicle stays as-is</div>
+        </label>
+      </div>
+
+      <div class="form-row single">
+        <div class="form-group">
+          <label>Anything Else We Should Know? <span class="optional">(optional)</span></label>
+          <textarea placeholder="e.g. 'The second vehicle is under my spouse's name but same billing address' or 'I'd like different wash levels for different vehicles'"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Submit -->
+    <div class="form-card" style="background: transparent; box-shadow: none; border: none; padding: 0;">
+      <div class="submit-section">
+        <button class="submit-btn" onclick="submitRequest()">Submit Merge Request</button>
+        <p class="submit-note">Your request will be reviewed by our team within 1–2 business days.<br>No changes will be made to your accounts until we confirm with you.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar -->
+  <aside class="steps-sidebar">
+    <div class="sidebar-card">
+      <h3>How It Works</h3>
+      <ul class="step-list">
+        <li class="step-item active">
+          <div class="step-num">1</div>
+          <div class="step-text">
+            <h4>Submit Your Request</h4>
+            <p>Tell us which vehicles to combine into one plan</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">2</div>
+          <div class="step-text">
+            <h4>We Verify & Review</h4>
+            <p>Our team matches accounts and confirms details within 1–2 days</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">3</div>
+          <div class="step-text">
+            <h4>You Approve</h4>
+            <p>We send a summary of changes for your confirmation before anything changes</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <div class="step-num">4</div>
+          <div class="step-text">
+            <h4>Start Saving</h4>
+            <p>Your Family Plan activates on your next billing cycle</p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="info-box">
+        <p>
+          <strong>🔒 No automatic changes</strong>
+          Your existing plans remain active until you explicitly approve the merge. We'll never modify your account without confirmation.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+</section>
+
+<!-- Confirmation Modal -->
+<div class="confirmation" id="confirmationModal">
+  <div class="confirmation-card">
+    <div class="confirmation-icon">✓</div>
+    <h2>Request Submitted!</h2>
+    <p>We've received your Family Plan merge request. Our team will review your accounts and reach out within 1–2 business days.</p>
+    <div class="ref-number" id="refNumber">REF-2026-00000</div>
+    <p style="font-size:13px;">A confirmation email has been sent to your primary email address. No changes will be made until you approve.</p>
+    <br>
+    <button class="confirmation-close" onclick="closeConfirmation()">Done</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>Questions? Contact us at <a href="#">support@yourcarwash.com</a> or call <a href="#">(555) 000-0000</a></p>
+  <p style="margin-top:8px;opacity:0.5;">© 2026 Your Car Wash. Powered by DRB Systems.</p>
+</footer>
+
+<script>
+  let vehicleCount = 1;
+
+  function addVehicle() {
+    if (vehicleCount >= 4) {
+      alert('Maximum of 5 vehicles per Family Plan (1 primary + 4 additional).');
+      return;
+    }
+    vehicleCount++;
+    const idx = vehicleCount;
+    const entry = document.createElement('div');
+    entry.className = 'vehicle-entry';
+    entry.dataset.index = idx;
+    entry.innerHTML = `
+      <div class="vehicle-entry-header">
+        <span class="vehicle-label">Vehicle ${idx + 1}</span>
+        <button class="remove-btn" onclick="removeVehicle(this)">Remove</button>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>License Plate</label>
+          <input type="text" placeholder="ABC-0000" style="text-transform:uppercase;">
+        </div>
+        <div class="form-group">
+          <label>Vehicle <span class="optional">(optional)</span></label>
+          <input type="text" placeholder="e.g. 2020 Toyota Camry">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email on This Account <span class="optional">(if different)</span></label>
+          <input type="email" placeholder="email@example.com">
+        </div>
+        <div class="form-group">
+          <label>Current Plan Member Name <span class="optional">(if different)</span></label>
+          <input type="text" placeholder="Name on existing account">
+        </div>
+      </div>
+    `;
+    document.getElementById('vehicleList').appendChild(entry);
+  }
+
+  function removeVehicle(btn) {
+    const entry = btn.closest('.vehicle-entry');
+    entry.style.opacity = '0';
+    entry.style.transform = 'translateY(-8px)';
+    entry.style.transition = 'all 0.25s ease';
+    setTimeout(() => {
+      entry.remove();
+      vehicleCount--;
+      // Re-label
+      document.querySelectorAll('.vehicle-entry').forEach((el, i) => {
+        el.querySelector('.vehicle-label').textContent = `Vehicle ${i + 2}`;
+      });
+    }, 250);
+  }
+
+  function selectPlan(el) {
+    document.querySelectorAll('.plan-option').forEach(p => p.classList.remove('selected'));
+    el.classList.add('selected');
+    el.querySelector('input').checked = true;
+  }
+
+  function submitRequest() {
+    // Basic validation
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const plate = document.getElementById('primaryPlate').value.trim();
+
+    if (!firstName || !email || !plate) {
+      alert('Please fill in at least your name, email, and primary vehicle license plate.');
+      return;
+    }
+
+    // Generate ref number
+    const ref = 'REF-2026-' + String(Math.floor(10000 + Math.random() * 90000));
+    document.getElementById('refNumber').textContent = ref;
+    document.getElementById('confirmationModal').classList.add('show');
+  }
+
+  function closeConfirmation() {
+    document.getElementById('confirmationModal').classList.remove('show');
+  }
+
+  // Close modal on backdrop click
+  document.getElementById('confirmationModal').addEventListener('click', function(e) {
+    if (e.target === this) closeConfirmation();
+  });
+</script>
+
+</body>
+</html>
